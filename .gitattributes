@@ -1,0 +1,5 @@
+# 统一换行：Markdown / Python 用 LF，避免跨平台 diff 噪音与 zip 内容不一致
+* text=auto eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.zip binary

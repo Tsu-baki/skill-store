@@ -1,0 +1,17 @@
+# 本地运行状态，不入库
+.reasonix/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+# Python
+__pycache__/
+*.pyc
+
+# 注意：dist/ 不忽略
+# 本仓库 = 发布仓库，dist/*.zip 是给买家的交付物，必须入库

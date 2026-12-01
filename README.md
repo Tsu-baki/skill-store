@@ -87,8 +87,8 @@ skill-store/
 
 ## 上架流程
 
-1. **本地自检**：`python tools/validate_skill.py skills --strict`
-2. **单 skill 打包**：一个 skill 目录 = 一个可安装单元（`SKILL.md` 必需，`references/` 随包）
+1. **本地自检**：`python tools/validate_skill.py skills --strict`（零警告零失败才能推）
+2. **单 skill 打包**：`python tools/package.py` — 一个 skill 目录 = 一个可安装单元，产物落 `dist/<name>.zip`，结构固定为 `<name>/SKILL.md` + `references/`
 3. **发布渠道**
    - **skills.sh**：`npx skills add <完整GitHub地址> --skill <name>`，例如
      `npx skills add https://github.com/<你的账号>/skill-store --skill zh-conversion-audit`

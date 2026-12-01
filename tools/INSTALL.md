@@ -76,10 +76,39 @@ cp -r /path/to/skills/ai-delivery-proof .claude/skills/
 
 ## 参数与调用
 
-两个 skill 都**不需要参数**，直接自然语言触发即可。也可以手动调用：
+所有 skill **都不需要参数**，直接自然语言触发即可。
 
-- `zh-conversion-audit`：给页面链接、截图或描述，例如「诊断一下这个独立站首页」
-- `ai-delivery-proof`：交付前自查，或说「帮我验收这个改动」
+| skill | 触发说法示例 |
+|---|---|
+| `zh-conversion-audit` | 「诊断一下这个独立站首页」「详情页没人下单」 |
+| `zh-funnel-blueprint` | 「想线上卖这个，要建哪些页面」 |
+| `zh-upsell-flow` | 「客单价上不去」「加购多却不付款」 |
+| `zh-server-tracking` | 「广告后台说成交少了，对不上账」 |
+| `zh-platform-picker` | 「微商城用有赞还是自己开发」 |
+| `zh-quote-scope` | 「客户问做个商城多少钱，但他说不清要什么」 |
+| `zh-ticket-breakdown` | 「把这个需求拆成工单排期」 |
+| `ai-delivery-proof` | 「帮我验收这个改动」「别忽悠我，真跑过了吗」 |
+
+也可以手动调用：`/zh-conversion-audit`。
+
+## 发布者流程（自己维护这个仓库时用）
+
+```bash
+# 1. 改完 skill 后先自检，--strict 下警告也算失败
+python tools/validate_skill.py skills --strict
+
+# 2. 重新打包（dist/ 里的 zip 是买家直接下载的交付物）
+python tools/package.py
+
+# 3. 提交
+git add -A && git commit -m "feat: <改了什么>"
+```
+
+**发布前三条铁律**：
+
+1. `--strict` 必须零警告零失败，否则别推。
+2. `description` 是唯一被检索命中的入口，改它等于改销量。
+3. 每个 skill 单独可装，不要写跨 skill 的隐式依赖。
 
 ## 最低要求
 

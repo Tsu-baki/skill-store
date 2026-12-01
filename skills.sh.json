@@ -1,0 +1,31 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "中文投放链路（诊断 → 搭建 → 提客单 → 回传对账）",
+      "description": "面向微信 / 小红书 / 抖音 / 巨量 / 腾讯广告的中文生态，原版英文投放链路在国内直接不可用。",
+      "skills": [
+        "zh-conversion-audit",
+        "zh-funnel-blueprint",
+        "zh-upsell-flow",
+        "zh-server-tracking"
+      ]
+    },
+    {
+      "title": "接单与交付",
+      "description": "自由职业者与外包团队用：报价前榨需求、把需求拆成可验收的工单。",
+      "skills": [
+        "zh-quote-scope",
+        "zh-ticket-breakdown"
+      ]
+    },
+    {
+      "title": "平台选型与交付质量",
+      "description": "选平台先算三年总成本与离场代价；交付前必须有可复现的证据。",
+      "skills": [
+        "zh-platform-picker",
+        "ai-delivery-proof"
+      ]
+    }
+  ]
+}

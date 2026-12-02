@@ -19,10 +19,13 @@
 
 ```bash
 # 安装单个 skill（用完整地址，不要只写 owner/repo）
-npx skills add https://github.com/<你的账号>/<仓库名> --skill zh-conversion-audit
+npx skills add https://github.com/Tsu-baki/skill-store --skill zh-conversion-audit
 
 # 另一个
-npx skills add https://github.com/<你的账号>/<仓库名> --skill ai-delivery-proof
+npx skills add https://github.com/Tsu-baki/skill-store --skill ai-delivery-proof
+
+# 全部 8 个一起装
+npx skills add https://github.com/Tsu-baki/skill-store --skill '*' -y
 ```
 
 装完在 Agent 里 `/` 查看技能清单，或直接用自然语言触发。

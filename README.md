@@ -85,17 +85,39 @@ skill-store/
    └─ INSTALL.md                    各客户端安装说明
 ```
 
+## 已上线
+
+- 仓库：<https://github.com/Tsu-baki/skill-store>（公开）
+- skills.sh 仓库页：<https://www.skills.sh/tsu-baki/skill-store>（8 个 skill 已全部收录）
+- 一键安装：`npx skills add https://github.com/Tsu-baki/skill-store --skill <name>`
+
 ## 上架流程
 
 1. **本地自检**：`python tools/validate_skill.py skills --strict`（零警告零失败才能推）
 2. **单 skill 打包**：`python tools/package.py` — 一个 skill 目录 = 一个可安装单元，产物落 `dist/<name>.zip`，结构固定为 `<name>/SKILL.md` + `references/`
 3. **发布渠道**
-   - **skills.sh**：`npx skills add <完整GitHub地址> --skill <name>`，例如
-     `npx skills add https://github.com/<你的账号>/skill-store --skill zh-conversion-audit`
-     （需公开 GitHub 仓库；用完整地址，不要只写 `owner/repo`，否则会尝试安装仓库内全部 skill）
-   - **SkillPay / 支付宝技能市场**：可收付费，明文交付需注意防复制
+   - **skills.sh**：`npx skills add https://github.com/Tsu-baki/skill-store --skill <name>`
+     （需公开 GitHub 仓库；用完整地址，不要只写 `owner/repo`）
+   - **SkillPay / 支付宝技能市场**：可收付费，明文交付需注意防复制，清单见 `tools/skillpay-upload.md`
    - **自有分发**：GitHub 仓库 + 说明页，安装方式见 `tools/INSTALL.md`
 4. **定价**：低价试水换评价优先。一次性付费在明文交付下挡不住复制，真正防复制的是**持续更新**和技术深度。
+
+### skills.sh 索引机制（重要）
+
+skills.sh 不是"提交"制，而是由**带 telemetry 的 CLI 安装事件**驱动：
+
+- 仓库被 `npx skills add` 安装过，才会出现在 skills.sh 并生成详情页
+- **只有被安装过的 skill 才进仓库页**；新增 skill 后必须有人（通常是维护者自己）装一次，它才会出现
+- `skills.sh.json` 只控制仓库页的分组展示，不能替代安装事件
+- 仓库页有缓存，安装后需等一段时间刷新
+
+所以每次**新增或改名** skill 后的发布动作是：
+
+```bash
+npx skills add https://github.com/Tsu-baki/skill-store -s <新skill名> -a claude-code --copy -y
+```
+
+然后访问 <https://www.skills.sh/tsu-baki/skill-store> 确认已收录。
 
 ## 交付质量底线
 
